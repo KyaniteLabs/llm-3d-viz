@@ -75,6 +75,28 @@ describe("gen-public-catalog transform", () => {
     expect(stripped.null_reason).toContain("public plane");
   });
 
+  it("removes internal legal citations from existing public reasons, including untouched rows", () => {
+    const input = "price: not yet measured from a cleared source (Legal t_deadbeef §1/§5); intelligence: not published (Legal t_deadbeef §4)";
+    const original = row({ null_reason: input, sources: { modality: { origin: "provider", kind: "list" } } });
+    const [out] = buildPublicCatalog([original]);
+    expect(out.null_reason).toBe("price: not yet measured from a cleared source; intelligence: not published");
+    expect(original.null_reason).toBe(input);
+    expect(() => assertPublicCatalogClean([out])).not.toThrow();
+    const [stripped] = buildPublicCatalog([row({ null_reason: input })]);
+    expect(stripped.null_reason).toBe(out.null_reason + "; public plane: not republished (source license)");
+    expect(stripped.tps).toBeNull();
+    expect(stripped.blended_price_per_M).toBeNull();
+    expect(stripped.aa_intelligence_index).toBeNull();
+  });
+
+  it("rejects unrecognized tracking references without echoing them", () => {
+    const [out] = buildPublicCatalog([row({
+      null_reason: "internal ruling t_deadbeef",
+      sources: { modality: { origin: "provider", kind: "list" } },
+    })]);
+    expect(() => assertPublicCatalogClean([out])).toThrow("public catalog contains an internal tracking reference in null_reason");
+  });
+
   it("is idempotent over its own output", () => {
     const once = buildPublicCatalog([row()]);
     const twice = buildPublicCatalog(once);
