@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="branding/iolite-hero.webp" alt="Iolite — interactive 3D LLM Pareto observatory and model router by KyaniteLabs" width="100%">
+</p>
+
 # Iolite
 
 > **Iolite is an interactive 3D LLM benchmark observatory** for comparing speed, cost, and intelligence, with a decision-oriented shortlist mode and local Atlas agent tools.
