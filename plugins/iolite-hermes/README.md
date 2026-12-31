@@ -225,6 +225,10 @@ cd desktop-src && npm test      # Desktop pane: front parity with decide.py, pal
 
 `tests/fixtures/decide-golden.json` is generated from `src/lib/decide.ts` over synthetic catalogs by `tests/iolite-plugin-parity.test.ts` in the repo's vitest suite, and the Python tests compare `decide.py` with it. The vitest parity test fails when `decide.ts` and the golden file disagree; the CI job runs it whenever `decide.ts` changes.
 
+## Want it set up for you?
+
+KyaniteLabs installs and configures Hermes Agent setups for a fixed price: <https://kyanitelabs.tech/hermes-setup>
+
 ## Licence
 
 MIT, same as the repository.
